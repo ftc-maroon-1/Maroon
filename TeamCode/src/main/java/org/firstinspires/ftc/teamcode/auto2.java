@@ -9,10 +9,11 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
+
 @Autonomous(name = "shoot, leave, collect, park")
 public class auto2 extends LinearOpMode {
-    public final int LAUNCHER_TARGET_VELOCITY = 1100; //2678 RPM
-    public final int LAUNCHER_MIN_VELOCITY = 1000; //2571 RPM
+    public final int LAUNCHER_TARGET_VELOCITY = 1150; //2678 RPM
+    public final int LAUNCHER_MIN_VELOCITY = 1100; //2571 RPM
 
     // 4-Wheel Mecanum Drive Configuration (No Sensors)
     private DcMotor leftFrontDrive = null;
@@ -102,7 +103,7 @@ public class auto2 extends LinearOpMode {
         while (launcher.getVelocity() < LAUNCHER_MIN_VELOCITY) {
             windmillServo.setPower(0);
         }
-        windmillServo.setPower(1);
+        windmillServo.setPower(0.7);
         sleep(8000);
         windmillServo.setPower(0);
         launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
@@ -140,13 +141,15 @@ public class auto2 extends LinearOpMode {
 
         waitForStart();
         shoot();
-        drive_backward(1.0, 300);
-        strafe_right(1,600);
-        drive_forward(1,600);
+        drive_backward(0.5, 600);
+        strafe_right(0.5,1200);
+        drive_forward(0.5,1200);
         collect(-1,3000);
-        drive_forward(1,100);
-        drive_backward(1,100);
-        drive_forward(1,100);
+        drive_backward(0.5,700);
+        strafe_left(0.5,650);
+     drive_backward(0.5, 1350);
+     strafe_right(0.5,700);
+
         stop_robot();
     }
 }
