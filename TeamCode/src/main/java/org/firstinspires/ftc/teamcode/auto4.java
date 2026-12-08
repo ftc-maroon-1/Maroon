@@ -140,10 +140,10 @@ public class auto4 extends LinearOpMode {
         launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         waitForStart();
+        sleep(10000);
         shoot();
-        drive_backward(1.0, 300);
-        strafe_right(1.0, 700);
-        drive_backward(1.0, 500);
+        drive_backward(0.5, 150);
+        strafe_left(0.5, 1600);
         stop_robot();
     }
 }
